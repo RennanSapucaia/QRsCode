@@ -16,7 +16,7 @@ const colorMessage = byId("color-message");
 const downloadButton = byId("download");
 const downloadError = byId("download-error");
 const previewMediaLink = byId("preview-media-link");
-const mediaInputs = Object.fromEntries(["image", "audio"].map((type) => [type, {
+const mediaInputs = Object.fromEntries(["image", "audio", "pdf"].map((type) => [type, {
   url: byId(`${type}-value`),
   file: byId(`${type}-file`),
   wrap: byId(`${type}-wrap`),
@@ -26,9 +26,9 @@ const mediaInputs = Object.fromEntries(["image", "audio"].map((type) => [type, {
 const mediaFormat = {
   png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif",
   mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg", oga: "audio/ogg", opus: "audio/ogg",
-  m4a: "audio/mp4", flac: "audio/flac",
+  m4a: "audio/mp4", flac: "audio/flac", pdf: "application/pdf",
 };
-const mediaSize = { image: 10, audio: 25 };
+const mediaSize = { image: 10, audio: 25, pdf: 25 };
 const cloudName = document.querySelector('[name="qrs-storage-cloud"]').content.trim();
 const cloudPreset = document.querySelector('[name="qrs-storage-preset"]').content.trim();
 const hasCloudStorage = [cloudName, cloudPreset].every((value) => /^[\w-]+$/.test(value));
@@ -88,7 +88,8 @@ function showContentError(message = "", input = getDraft().input) {
 function validateFile(file, type) {
   const extension = file.name.split(".").pop().toLowerCase();
   const mime = Object.hasOwn(mediaFormat, extension) ? mediaFormat[extension] : "";
-  if (!mime.startsWith(`${type}/`)) throw new Error("Escolha um arquivo em um dos formatos indicados.");
+  const matchesType = type === "pdf" ? mime === "application/pdf" : mime.startsWith(`${type}/`);
+  if (!matchesType) throw new Error("Escolha um arquivo em um dos formatos indicados.");
   if (!file.size) throw new Error("O arquivo está vazio. Escolha outro arquivo.");
   if (file.size > mediaSize[type] * 1_000_000) throw new Error(`O arquivo deve ter até ${mediaSize[type]} MB.`);
   return mime;
@@ -111,7 +112,8 @@ async function uploadToCloud({ file, type }, signal) {
 
 async function uploadPublicMedia({ file, type }, mime, signal) {
   const extension = file.name.split(".").pop().toLowerCase();
-  const name = type === "image" ? `imagem.${extension}` : `audio.${extension}`;
+  const names = { image: "imagem", audio: "audio", pdf: "documento" };
+  const name = `${names[type]}.${extension}`;
   const body = new FormData();
   body.set("file", new Blob([file], { type: mime }), name);
   const response = await fetch("https://waifuvault.moe/rest?expires=30d", {
@@ -128,6 +130,10 @@ async function uploadPublicMedia({ file, type }, mime, signal) {
 
 async function uploadMedia(draft, mime, signal) {
   if (uploadedFiles.has(draft.file)) return uploadedFiles.get(draft.file);
+  if (draft.type === "pdf" && await draft.file.slice(0, 5).text() !== "%PDF-") {
+    throw new Error("Escolha um arquivo PDF válido.");
+  }
+  signal.throwIfAborted();
   const url = hasCloudStorage ? await uploadToCloud(draft, signal) : await uploadPublicMedia(draft, mime, signal);
   uploadedFiles.set(draft.file, url.href);
   return url.href;
@@ -281,7 +287,8 @@ function updatePreviewState() {
   previewMediaLink.hidden = state !== "ready" || !mediaInputs[active.type];
   if (!previewMediaLink.hidden) {
     previewMediaLink.href = active.payload;
-    previewMediaLink.textContent = active.type === "image" ? "Abrir imagem" : "Abrir áudio";
+    const labels = { image: "Abrir imagem", audio: "Abrir áudio", pdf: "Abrir PDF" };
+    previewMediaLink.textContent = labels[active.type];
   }
 }
 
