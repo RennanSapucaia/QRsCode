@@ -216,7 +216,9 @@ textarea { display: block; width: 100%; min-height: 70px; padding: 10px 12px; re
 .formats .choice > span .icon { font-size: 18px; }
 .download-button { margin-top: 12px; }
 
-.site-footer { display: flex; align-items: center; min-height: 61px; padding-block: 12px; color: var(--muted); font-size: 12px; font-weight: 680; }
+.site-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; min-height: 61px; padding-block: 12px; color: var(--muted); font-size: 12px; font-weight: 680; }
+.site-footer a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer a:hover { color: var(--flag-red); }
 .noscript { padding: 10px; color: var(--flag-red); text-align: center; }
 
 @media (max-width: 890px) {
