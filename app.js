@@ -312,11 +312,21 @@ function updateAppearance() {
 
 function updateDraft() {
   const { type, source } = getDraft();
+  const media = mediaInputs[type];
   const isLink = type === "link";
   byId("link-label").hidden = !isLink;
   byId("link-wrap").hidden = !isLink;
   byId("text-wrap").hidden = type !== "text";
   for (const [mediaType, { wrap }] of Object.entries(mediaInputs)) wrap.hidden = type !== mediaType;
+  const validityMessages = {
+    link: "O QR Code permanece válido enquanto o endereço de destino estiver disponível.",
+    text: "O texto fica armazenado no próprio QR Code e pode ser lido a qualquer momento.",
+  };
+  const externalFile = media && !media.linkOption.hidden && !media.file.files.length;
+  const fileValidity = hasCloudStorage || externalFile
+    ? "A validade do QR Code depende da disponibilidade do arquivo no link informado."
+    : "Os arquivos enviados ficam acessíveis pelo QR Code por 30 dias após o envio.";
+  byId("content-validity").textContent = validityMessages[type] ?? fileValidity;
   if (pendingUpload && (pendingUpload.type !== type || pendingUpload.file !== source)) {
     pendingUpload.controller.abort();
     pendingUpload = undefined;

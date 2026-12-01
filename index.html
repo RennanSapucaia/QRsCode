@@ -71,17 +71,17 @@
           <label class="field-label" for="link-value" id="link-label">Endereço do site</label>
           <div class="input-wrap" id="link-wrap">
             <span class="icon" aria-hidden="true">link</span>
-            <input id="link-value" type="url" inputmode="url" maxlength="500" value="https://example.com" placeholder="https://seusite.com" aria-describedby="content-error" spellcheck="false" autocomplete="url">
+            <input id="link-value" type="url" inputmode="url" maxlength="500" value="https://example.com" placeholder="https://seusite.com" aria-describedby="content-validity content-error" spellcheck="false" autocomplete="url">
           </div>
           <div id="text-wrap" hidden>
             <label class="field-label" for="text-value">Seu texto</label>
-            <textarea id="text-value" maxlength="500" rows="2" placeholder="Digite o texto que deseja incluir no QR Code" aria-describedby="text-count content-error"></textarea>
+            <textarea id="text-value" maxlength="500" rows="2" placeholder="Digite o texto que deseja incluir no QR Code" aria-describedby="text-count content-validity content-error"></textarea>
             <span class="text-counter" id="text-count">0 / 500</span>
           </div>
           <div id="image-wrap" hidden>
             <div class="media-upload">
               <label class="field-label" for="image-file">Enviar imagem do dispositivo</label>
-              <input id="image-file" type="file" accept="image/*,.png,.jpg,.jpeg,.webp,.gif" aria-describedby="image-file-help content-error">
+              <input id="image-file" type="file" accept="image/*,.png,.jpg,.jpeg,.webp,.gif" aria-describedby="image-file-help content-validity content-error">
               <p class="field-help" id="image-file-help">PNG, JPG, WebP ou GIF até 10 MB. Quem tiver o QR Code poderá abrir a imagem.</p>
             </div>
             <button type="button" class="button button-red media-link-button" id="image-link-toggle" aria-expanded="false" aria-controls="image-link-option">
@@ -92,7 +92,7 @@
               <label class="field-label" for="image-value">Link da imagem</label>
               <div class="input-wrap">
                 <span class="icon" aria-hidden="true">link</span>
-                <input id="image-value" type="url" inputmode="url" placeholder="https://seusite.com/imagem.jpg" maxlength="1500" aria-describedby="image-help content-error" spellcheck="false">
+                <input id="image-value" type="url" inputmode="url" placeholder="https://seusite.com/imagem.jpg" maxlength="1500" aria-describedby="image-help content-validity content-error" spellcheck="false">
               </div>
               <p class="field-help" id="image-help">Use um link acessível sem login.</p>
             </div>
@@ -100,7 +100,7 @@
           <div id="audio-wrap" hidden>
             <div class="media-upload">
               <label class="field-label" for="audio-file">Enviar áudio do dispositivo</label>
-              <input id="audio-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.oga,.opus,.m4a,.flac" aria-describedby="audio-file-help content-error">
+              <input id="audio-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.oga,.opus,.m4a,.flac" aria-describedby="audio-file-help content-validity content-error">
               <p class="field-help" id="audio-file-help">MP3, WAV, OGG, Opus, M4A ou FLAC até 25 MB. Quem tiver o QR Code poderá ouvir o áudio.</p>
             </div>
             <button type="button" class="button button-red media-link-button" id="audio-link-toggle" aria-expanded="false" aria-controls="audio-link-option">
@@ -111,7 +111,7 @@
               <label class="field-label" for="audio-value">Link do áudio</label>
               <div class="input-wrap">
                 <span class="icon" aria-hidden="true">link</span>
-                <input id="audio-value" type="url" inputmode="url" placeholder="https://seusite.com/audio.mp3" maxlength="1500" aria-describedby="audio-help content-error" spellcheck="false">
+                <input id="audio-value" type="url" inputmode="url" placeholder="https://seusite.com/audio.mp3" maxlength="1500" aria-describedby="audio-help content-validity content-error" spellcheck="false">
               </div>
               <p class="field-help" id="audio-help">Use um link acessível sem login.</p>
             </div>
@@ -119,7 +119,7 @@
           <div id="pdf-wrap" hidden>
             <div class="media-upload">
               <label class="field-label" for="pdf-file">Enviar PDF do dispositivo</label>
-              <input id="pdf-file" type="file" accept="application/pdf,.pdf" aria-describedby="pdf-file-help content-error">
+              <input id="pdf-file" type="file" accept="application/pdf,.pdf" aria-describedby="pdf-file-help content-validity content-error">
               <p class="field-help" id="pdf-file-help">PDF até 25 MB. Quem tiver o QR Code poderá abrir o documento.</p>
             </div>
             <button type="button" class="button button-red media-link-button" id="pdf-link-toggle" aria-expanded="false" aria-controls="pdf-link-option">
@@ -130,11 +130,12 @@
               <label class="field-label" for="pdf-value">Link do PDF</label>
               <div class="input-wrap">
                 <span class="icon" aria-hidden="true">link</span>
-                <input id="pdf-value" type="url" inputmode="url" placeholder="https://seusite.com/documento.pdf" maxlength="1500" aria-describedby="pdf-help content-error" spellcheck="false">
+                <input id="pdf-value" type="url" inputmode="url" placeholder="https://seusite.com/documento.pdf" maxlength="1500" aria-describedby="pdf-help content-validity content-error" spellcheck="false">
               </div>
               <p class="field-help" id="pdf-help">Use um link acessível sem login.</p>
             </div>
           </div>
+          <p id="content-validity" class="field-help">O QR Code permanece válido enquanto o endereço de destino estiver disponível.</p>
           <p id="content-error" class="message error" role="alert" hidden></p>
         </div>
 
